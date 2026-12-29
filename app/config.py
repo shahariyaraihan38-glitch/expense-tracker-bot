@@ -20,7 +20,12 @@ class Settings:
                 os.getenv("DATABASE_URL", "sqlite:///./expense_tracker.db")
             ),
             bot_mode=os.getenv("BOT_MODE", "polling").lower(),
-            webhook_url=os.getenv("WEBHOOK_URL", ""),
+            webhook_url=os.getenv("WEBHOOK_URL", "")
+            or (
+                os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/") + "/webhook"
+                if os.getenv("RENDER_EXTERNAL_URL")
+                else ""
+            ),
             webhook_secret=os.getenv("WEBHOOK_SECRET", ""),
             port=int(os.getenv("PORT", "8000")),
             host=os.getenv("HOST", "0.0.0.0"),
