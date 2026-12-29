@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: expense-tracker-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: BOT_MODE
+        value: webhook
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
